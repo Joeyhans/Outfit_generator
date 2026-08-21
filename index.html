@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Closet Cue | Outfit generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Closet Cue home"><span class="brand-mark">CC</span><span>CLOSET CUE</span></a>
+    <span class="header-note">YOUR PERSONAL STYLING DESK <i></i></span>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> OUTFIT GENERATOR <span class="eyebrow-line"></span></div>
+      <h1>Get dressed,<br /><em>beautifully.</em></h1>
+      <p>Bring your wardrobe into the room. Choose a hero piece, and we will compose the rest.</p>
+    </section>
+
+    <section class="workspace" aria-label="Outfit generator">
+      <div class="wardrobe-panel">
+        <div class="panel-heading">
+          <div><span class="step-label">01 / HERO PIECE</span><h2>What are we styling?</h2></div>
+          <span class="rule-note">THE RULES ARE SIMPLE</span>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Choose a hero piece">
+          <button class="mode-button active" data-mode="top" type="button"><span class="mode-number">01</span><span><strong>Top + bottom</strong><small>Two-piece story</small></span><span class="mode-arrow">&#8599;</span></button>
+          <button class="mode-button" data-mode="dress" type="button"><span class="mode-number">02</span><span><strong>Dress</strong><small>One-piece story</small></span><span class="mode-arrow">&#8599;</span></button>
+        </div>
+
+        <div class="upload-grid">
+          <article class="upload-card required" data-category="top">
+            <div class="upload-card-top"><span class="category-index">A</span><span class="required-tag">REQUIRED</span></div>
+            <div class="image-slot" id="slot-top"><div class="slot-icon">+</div><span>Drop your top here</span><small>PNG, JPG up to 10MB</small></div>
+            <input class="file-input" type="file" accept="image/png,image/jpeg,image/webp" data-category="top" aria-label="Upload tops" multiple />
+            <div class="card-footer"><strong>Top</strong><button class="text-button clear-button" data-category="top" type="button" hidden>Clear all</button><button class="upload-trigger" data-category="top" type="button">Add images</button></div>
+          </article>
+          <article class="upload-card" data-category="dress" hidden>
+            <div class="upload-card-top"><span class="category-index">A</span><span class="optional-tag">ALTERNATIVE</span></div>
+            <div class="image-slot" id="slot-dress"><div class="slot-icon">+</div><span>Drop your dress here</span><small>PNG, JPG up to 10MB</small></div>
+            <input class="file-input" type="file" accept="image/png,image/jpeg,image/webp" data-category="dress" aria-label="Upload dresses" multiple />
+            <div class="card-footer"><strong>Dress</strong><button class="text-button clear-button" data-category="dress" type="button" hidden>Clear all</button><button class="upload-trigger" data-category="dress" type="button">Add images</button></div>
+          </article>
+          <article class="upload-card always-visible" data-category="bottom">
+            <div class="upload-card-top"><span class="category-index">B</span><span class="required-tag bottom-requirement">REQUIRED</span></div>
+            <div class="image-slot" id="slot-bottom"><div class="slot-icon">+</div><span>Drop your bottom here</span><small>PNG, JPG up to 10MB</small></div>
+            <input class="file-input" type="file" accept="image/png,image/jpeg,image/webp" data-category="bottom" aria-label="Upload bottom wear" multiple />
+            <div class="card-footer"><strong>Bottom wear</strong><button class="text-button clear-button" data-category="bottom" type="button" hidden>Clear all</button><button class="upload-trigger" data-category="bottom" type="button">Add images</button></div>
+          </article>
+          <article class="upload-card always-visible" data-category="shoes">
+            <div class="upload-card-top"><span class="category-index">C</span><span class="required-tag">REQUIRED</span></div>
+            <div class="image-slot" id="slot-shoes"><div class="slot-icon">+</div><span>Drop your footwear here</span><small>PNG, JPG up to 10MB</small></div>
+            <input class="file-input" type="file" accept="image/png,image/jpeg,image/webp" data-category="shoes" aria-label="Upload footwear" multiple />
+            <div class="card-footer"><strong>Footwear</strong><button class="text-button clear-button" data-category="shoes" type="button" hidden>Clear all</button><button class="upload-trigger" data-category="shoes" type="button">Add images</button></div>
+          </article>
+        </div>
+
+        <button class="generate-button" id="generate-button" type="button"><span>Generate my outfit</span><span class="button-arrow">&#8594;</span></button>
+        <p class="form-message" role="status" aria-live="polite"></p>
+        <section class="favorites-section" id="favorites-section" hidden><div class="favorites-heading"><span class="step-label">FAVORITES</span><span id="favorites-count">0 saved</span></div><div class="favorites-list" id="favorites-list"></div></section>
+      </div>
+
+      <aside class="result-panel" aria-live="polite">
+        <div class="result-top"><span class="step-label">03 / YOUR LOOK</span><span class="status-dot"><i></i> READY WHEN YOU ARE</span></div>
+        <div class="result-empty" id="result-empty"><div class="empty-orbit"><span>CC</span></div><h2>Your next look<br /><em>starts here.</em></h2><p>Upload your wardrobe pieces. Your randomly generated outfit will appear in this space.</p></div>
+        <div class="result-content" id="result-content" hidden><div class="look-label">LOOK <span id="look-number">01</span></div><h2 id="result-title">A considered pairing</h2><p id="result-description"></p><div class="look-grid" id="look-grid"></div><div class="result-actions"><button class="favorite-button" id="favorite-button" type="button">&#9825; Save outfit</button><button class="regenerate-button" id="regenerate-button" type="button">&#8635; Generate another</button></div></div>
+        <div class="result-footer"><span>BUILT FOR YOUR REAL CLOSET</span><span>CC / 01</span></div>
+      </aside>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
